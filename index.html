@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Form Validator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: #f4f4f9;
+        }
+
+        #email-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Logic Styles */
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: green;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="email-form">
+        <label for="email-input">Email Address:</label>
+        <input type="text" id="email-input" placeholder="Enter your email">
+        
+        <button type="submit">Submit</button>
+        
+        <p id="error-message"></p>
+    </form>
+
+    <script>
+        // 1. Select Elements
+        const emailForm = document.getElementById('email-form');
+        const emailInput = document.getElementById('email-input');
+        const messageDisplay = document.getElementById('error-message');
+
+        // 2. Add Submit Listener
+        emailForm.addEventListener('submit', function(event) {
+            
+            // 3. Prevent Default (Stop the page from reloading)
+            event.preventDefault();
+
+            // Log the value for debugging as suggested
+            console.log("Input value:", emailInput.value);
+
+            // 4. Validation Logic
+            const inputValue = emailInput.value.trim(); // .trim() removes accidental spaces
+
+            // Clear previous classes to start fresh
+            messageDisplay.classList.remove('error', 'success');
+
+            if (inputValue === "") {
+                // 5a. Handle Empty State
+                messageDisplay.innerText = "Email is required.";
+                messageDisplay.classList.add('error');
+            } else {
+                // 5b. Handle Success State
+                messageDisplay.innerText = "Form submitted successfully!";
+                messageDisplay.classList.add('success');
+                
+                // Optional: Clear the input on success
+                // emailInput.value = ""; 
+            }
+        });
+    </script>
+
+</body>
+</html>
